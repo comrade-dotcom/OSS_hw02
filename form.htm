@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Dynamic Web page</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        margin: 20px;
+      }
+      h1 {
+        margin-bottom: 10px;
+      }
+      input {
+        width: 250px;
+        padding: 5px;
+      }
+      button {
+        padding: 5px 10px;
+        margin-left: 5px;
+        border: none;
+        color: white;
+        cursor: pointer;
+        border-radius: 3px;
+      }
+      #addBtn {
+        background-color: blue;
+      }
+      #delBtn {
+        background-color: green;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Dynamic Web page</h1>
+    <input type="text" id="itemInput" />
+    <button id="addBtn">add</button>
+    <button id="delBtn">delete</button>
+    <ul id="list"></ul>
+
+    <script>
+      window.onload = function () {
+        const input = document.getElementById("itemInput");
+        const addBtn = document.getElementById("addBtn");
+        const delBtn = document.getElementById("delBtn");
+        const list = document.getElementById("list");
+
+        addBtn.onclick = function () {
+          const value = input.value.trim();
+          if (value !== "") {
+            const items = value.split(",");
+            items.forEach((it) => {
+              const li = document.createElement("li");
+              li.textContent = it.trim();
+              if (li.textContent !== "") {
+                list.appendChild(li);
+              }
+            });
+            input.value = "";
+          }
+        };
+
+        delBtn.onclick = function () {
+          list.innerHTML = "";
+          input.value = "";
+        };
+      };
+    </script>
+  </body>
+</html>

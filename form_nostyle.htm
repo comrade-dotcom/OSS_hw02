@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+  <div>
+    <input type="checkbox" id="vehicle1" name="vehicle1" value="Bike" />
+    <label for="vehicle1"> I have a bike</label><br />
+    <div class="col-sm-6">
+      <label for="firstName" class="form-label">First name</label>
+      <input
+        type="text"
+        class="form-control"
+        id="firstName"
+        placeholder=""
+        value=""
+        required
+      />
+      <div class="invalid-feedback">Valid first name is required.</div>
+    </div>
+    <br />
+
+    <div class="col-sm-6">
+      <label for="lastName" class="form-label">Last name</label>
+      <input
+        type="text"
+        class="form-control"
+        id="lastName"
+        placeholder=""
+        value=""
+        required
+      />
+      <div class="invalid-feedback">Valid last name is required.</div>
+    </div>
+    <br />
+
+    <input type="date" /><br />
+    <input type="fieldset" /><br />
+    <input type="legend" /><br />
+    <input type="optgroup" /><br />
+    <input type="color" /><br />
+    <input type="datalist" /><br />
+  </div>
+
+  <div class="form-check">
+    <input
+      id="credit"
+      name="paymentMethod"
+      type="radio"
+      class="form-check-input"
+      checked
+      required
+    />
+    <label class="form-check-label" for="credit">Credit card</label>
+  </div>
+
+  <div class="form-check">
+    <input type="checkbox" class="form-check-input" id="same-address" />
+    <label class="form-check-label" for="same-address"
+      >Shipping address is the same as my billing address</label
+    >
+  </div>
+
+  <div class="form-check">
+    <input type="checkbox" class="form-check-input" id="save-info" />
+    <label class="form-check-label" for="save-info"
+      >Save this information for next time</label
+    >
+  </div>
+
+  <input type="text" class="form-control" id="zip" placeholder="" required />
+  <br />
+
+  <select class="form-select" id="country" required>
+    <option value="">Choose...</option>
+    <option>United States</option>
+  </select>
+  <br />
+
+  <textarea form="form id"></textarea>
+</html>

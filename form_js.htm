@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="" />
+    <meta
+      name="author"
+      content="Mark Otto, Jacob Thornton, and Bootstrap contributors"
+    />
+    <meta name="generator" content="Hugo 0.104.2" />
+    <title>Checkout example · Bootstrap v5.2</title>
+
+    <style>
+      input:invalid { border:2px solid #d00; }
+      input:valid   { border:2px solid #0a0; }
+
+      textarea {
+        width: 100%;
+        height: 150px;
+        padding: 12px 20px;
+        box-sizing: border-box;
+        border: 2px solid #ff0000;
+        border-radius: 4px;
+        background-color: #ff0000;
+        resize: none;
+      }
+
+      select {
+        width: 100%;
+        padding: 16px 20px;
+        border: none;
+        border-radius: 4px;
+        background-color: #f1f1f1;
+      }
+
+      input[type="datalist"] {
+        border: none;
+        border-bottom: 1px solid red;
+      }
+
+      input[type="text"] {
+        width: 100%;
+        padding: 12px;
+        margin: 10px 0;
+        box-sizing: border-box;
+      }
+
+      input[type="date"] {
+        width: 100%;
+        padding: 12px;
+        margin: 10px 0;
+        box-sizing: border-box;
+        border: 2px solid red;
+        border-radius: 8px;
+      }
+
+      .bd-placeholder-img {
+        font-size: 1.125rem;
+        text-anchor: middle;
+        -webkit-user-select: none;
+        -moz-user-select: none;
+        user-select: none;
+      }
+
+      @media (min-width: 768px) {
+        .bd-placeholder-img-lg {
+          font-size: 3.5rem;
+        }
+      }
+
+      .b-example-divider {
+        height: 3rem;
+        background-color: rgba(0, 0, 0, 0.1);
+        border: solid rgba(0, 0, 0, 0.15);
+        border-width: 1px 0;
+        box-shadow: inset 0 0.5em 1.5em rgba(0, 0, 0, 0.1),
+          inset 0 0.125em 0.5em rgba(0, 0, 0, 0.15);
+      }
+
+      .b-example-vr {
+        flex-shrink: 0;
+        width: 1.5rem;
+        height: 100vh;
+      }
+
+      .bi {
+        vertical-align: -0.125em;
+        fill: currentColor;
+      }
+
+      .nav-scroller {
+        position: relative;
+        z-index: 2;
+        height: 2.75rem;
+        overflow-y: hidden;
+      }
+
+      .nav-scroller .nav {
+        display: flex;
+        flex-wrap: nowrap;
+        padding-bottom: 1rem;
+        margin-top: -1px;
+        overflow-x: auto;
+        text-align: center;
+        white-space: nowrap;
+        -webkit-overflow-scrolling: touch;
+      }
+    </style>
+
+    <!-- Custom styles for this template -->
+    <link href="form-validation.css" rel="stylesheet" />
+  </head>
+  <body>
+    <div>
+      <input type="checkbox" id="vehicle1" name="vehicle1" value="Bike" />
+      <label for="vehicle1"> I have a bike</label><br />
+      <div class="col-sm-6">
+        <label for="firstName" class="form-label">First name</label>
+        <input
+          type="text"
+          class="form-control"
+          id="firstName"
+          placeholder=""
+          value=""
+          required
+        />
+        <div class="invalid-feedback">Valid first name is required.</div>
+      </div>
+      <br />
+
+      <div class="col-sm-6">
+        <label for="lastName" class="form-label">Last name</label>
+        <input
+          type="text"
+          class="form-control"
+          id="lastName"
+          placeholder=""
+          value=""
+          required
+        />
+        <div class="invalid-feedback">Valid last name is required.</div>
+      </div>
+      <br />
+
+      <input type="date" /><br />
+      <input type="color" /><br />
+    </div>
+
+    <div class="form-check">
+      <input
+        id="credit"
+        name="paymentMethod"
+        type="radio"
+        class="form-check-input"
+        checked
+        required
+      />
+      <label class="form-check-label" for="credit">Credit card</label>
+    </div>
+
+    <div class="form-check">
+      <input type="checkbox" class="form-check-input" id="same-address" />
+      <label class="form-check-label" for="same-address"
+        >Shipping address is the same as my billing address</label
+      >
+    </div>
+
+    <div class="form-check">
+      <input type="checkbox" class="form-check-input" id="save-info" />
+      <label class="form-check-label" for="save-info"
+        >Save this information for next time</label
+      >
+    </div>
+
+    <input type="text" class="form-control" id="zip" placeholder="" required />
+    <br />
+
+    <select class="form-select" id="country" required>
+      <option value="">Choose...</option>
+      <option>United States</option>
+    </select>
+    <br />
+
+    <textarea form="form id"></textarea>
+
+    <button id="btnAlert">alert test</button>
+    <button id="btnConfirm">confirm test</button>
+
+    <div id="box" style="width: 120px; height: 60px; background: #eee"></div>
+
+    <form>
+      <fieldset>
+        <legend>information</legend>
+        <label>number</label><input type="text" required /></label>
+        <label>date <input type="month" required /></label>
+      </fieldset>
+    </form>
+
+    <select>
+  <optgroup label="Asia">
+    <option>KR</option>
+    <option>JP</option>
+  </optgroup>
+  <optgroup label="Europe">
+    <option>DE</option>
+    <option>FR</option>
+  </optgroup>
+</select>
+
+    <script>
+      function alerttest() {
+        alert("alert test");
+      }
+
+      function confirmtest() {
+        const ok = confirm("confirm test");
+        console.log("user input:", ok);
+      }
+
+      document.getElementById("btnAlert").addEventListener("click", alerttest);
+      document
+        .getElementById("btnConfirm")
+        .addEventListener("click", confirmtest);
+
+      const box = document.getElementById("box");
+      box.addEventListener("mouseover", () => {
+        box.style.background = "#cde";
+        log("mouseover");
+      });
+      box.addEventListener("mouseout", () => {
+        box.style.background = "#eee";
+        log("mouseout");
+      });
+    </script>
+  </body>
+</html>
